@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual do Totem - Zet</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --purple-dark: #54244F;
+            --purple-mid: #873a7e;
+            --purple-light: #701A75;
+            --yellow: #FDE043;
+            --bg-light: #FAFAF9;
+            --bg-secondary: #F5F5F4;
+            --border: #E7E5E4;
+            --text-primary: #292524;
+            --text-secondary: #78716C;
+            --red: #E11D48;
+            --white: #ffffff;
+            --page-width: 210mm;
+            --page-min-height: 297mm;
+            --page-padding: 45px 50px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background: #d1d5db;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* ===== FORMATO A4 NO NAVEGADOR ===== */
+        .page {
+            width: var(--page-width);
+            min-height: var(--page-min-height);
+            margin: 20px auto;
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .page-padded {
+            padding: var(--page-padding);
+        }
+
+        /* ===== CAPA ===== */
+        .cover-page {
+            min-height: var(--page-min-height);
+            background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-mid) 50%, var(--purple-light) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(253, 224, 67, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+        }
+
+        .cover-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            filter: brightness(0) invert(1);
+        }
+
+        .cover-badge {
+            background: var(--yellow);
+            color: var(--purple-dark);
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-title {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-title span {
+            color: var(--yellow);
+        }
+
+        .cover-subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            opacity: 0.9;
+            max-width: 500px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-info {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cover-info-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 16px 24px;
+            text-align: center;
+            min-width: 160px;
+        }
+
+        .cover-info-item .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .cover-info-item .value {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* ===== ÍNDICE ===== */
+        .toc-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .toc-header h2 {
+            font-size: 28px;
+            color: var(--purple-dark);
+            font-weight: 800;
+        }
+
+        .toc-header .line {
+            width: 60px;
+            height: 4px;
+            background: var(--yellow);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .toc-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px dashed var(--border);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.2s;
+        }
+
+        .toc-item:hover {
+            color: var(--purple-dark);
+        }
+
+        .toc-number {
+            width: 36px;
+            height: 36px;
+            background: var(--purple-dark);
+            color: var(--yellow);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .toc-text {
+            flex: 1;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .toc-category {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--purple-mid);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            padding-left: 52px;
+        }
+
+        /* ===== SEÇÕES ===== */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 3px solid var(--yellow);
+        }
+
+        .section-number {
+            width: 48px;
+            height: 48px;
+            background: var(--purple-dark);
+            color: var(--yellow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--purple-dark);
+            line-height: 1.3;
+        }
+
+        .section-content {
+            padding-left: 64px;
+        }
+
+        .section-content p {
+            margin-bottom: 14px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        /* Alertas */
+        .alert {
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .alert-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+            line-height: 1.4;
+        }
+
+        .alert-warning {
+            background: #FEF3C7;
+            border-left: 4px solid #F59E0B;
+        }
+
+        .alert-info {
+            background: #EDE9FE;
+            border-left: 4px solid var(--purple-mid);
+        }
+
+        .alert-danger {
+            background: #FEE2E2;
+            border-left: 4px solid var(--red);
+        }
+
+        .alert-success {
+            background: #D1FAE5;
+            border-left: 4px solid #10B981;
+        }
+
+        /* Steps */
+        .steps {
+            counter-reset: step;
+            margin: 16px 0;
+        }
+
+        .step {
+            counter-increment: step;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 14px;
+            padding: 14px 18px;
+            background: var(--bg-light);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .step::before {
+            content: counter(step);
+            width: 28px;
+            height: 28px;
+            background: var(--purple-dark);
+            color: var(--yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content strong {
+            color: var(--purple-dark);
+        }
+
+        /* Media container */
+        .media-container {
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            background: var(--bg-secondary);
+        }
+
+        .media-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .media-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .media-label {
+            background: var(--purple-dark);
+            color: var(--white);
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .media-label .badge-video {
+            background: var(--red);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .media-label .badge-img {
+            background: var(--purple-mid);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            margin: 16px 0;
+        }
+
+        .checklist li {
+            padding: 10px 14px;
+            margin-bottom: 6px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .checklist li::before {
+            content: '\2610';
+            font-size: 18px;
+            color: var(--purple-dark);
+            flex-shrink: 0;
+        }
+
+        /* Contato / Footer */
+        .contact-section {
+            background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-mid) 100%);
+            color: var(--white);
+            min-height: var(--page-min-height);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .contact-section .subtitle {
+            opacity: 0.8;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .contact-cards {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            padding: 24px 32px;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .contact-card .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .contact-card .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .contact-card .value {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .contact-card a {
+            color: var(--yellow);
+            text-decoration: none;
+        }
+
+        .footer-note {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-top: 20px;
+        }
+
+        /* Dica rápida */
+        .quick-tip {
+            background: linear-gradient(135deg, var(--yellow) 0%, #fce96a 100%);
+            color: var(--purple-dark);
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin: 16px 0;
+            font-weight: 500;
+        }
+
+        .quick-tip strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Visão geral do totem */
+        .totem-overview {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+
+        .totem-component {
+            flex: 1;
+            min-width: 200px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .totem-component .comp-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .totem-component h4 {
+            color: var(--purple-dark);
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .totem-component p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .highlight-box {
+            background: var(--bg-light);
+            border: 2px solid var(--purple-dark);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+
+        .highlight-box h4 {
+            color: var(--purple-dark);
+            margin-bottom: 8px;
+        }
+
+        /* Print styles */
+        /* ===== RESPONSIVO MOBILE ===== */
+        @media screen and (max-width: 850px) {
+            body {
+                background: var(--white);
+            }
+
+            .page {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                box-shadow: none;
+                border-bottom: 4px solid var(--border);
+            }
+
+            .page-padded {
+                padding: 24px 18px;
+            }
+
+            .cover-page {
+                min-height: 100vh;
+                min-height: 100dvh;
+                padding: 30px 20px;
+            }
+
+            .cover-title {
+                font-size: 28px;
+            }
+
+            .cover-subtitle {
+                font-size: 15px;
+                margin-bottom: 30px;
+            }
+
+            .cover-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .cover-info-item {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .section-header {
+                margin-bottom: 20px;
+                padding-bottom: 12px;
+            }
+
+            .section-number {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+                margin-right: 12px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .section-content {
+                padding-left: 0;
+            }
+
+            .totem-overview {
+                flex-direction: column;
+            }
+
+            .totem-component {
+                min-width: auto;
+            }
+
+            .toc-category {
+                padding-left: 0;
+                margin-top: 20px;
+            }
+
+            .toc-number {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+                margin-right: 12px;
+            }
+
+            .toc-text {
+                font-size: 14px;
+            }
+
+            .contact-section {
+                min-height: auto;
+                padding: 40px 20px;
+            }
+
+            .contact-cards {
+                flex-direction: column;
+            }
+
+            .contact-card {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .step {
+                padding: 12px 14px;
+            }
+
+            .highlight-box {
+                padding: 14px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .page {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+
+            .cover-page {
+                min-height: 100vh;
+            }
+
+            .contact-section {
+                min-height: 100vh;
+            }
+
+            .media-container video {
+                display: none;
+            }
+
+            .print-video-note {
+                display: block !important;
+            }
+
+            .no-print {
+                display: none;
+            }
+
+            a {
+                color: var(--purple-dark);
+                text-decoration: underline;
+            }
+        }
+
+        .print-video-note {
+            display: none;
+            padding: 16px;
+            background: var(--bg-secondary);
+            text-align: center;
+            color: var(--text-secondary);
+            font-style: italic;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================== CAPA ============================== -->
+    <div class="page">
+        <div class="cover-page">
+            <img src="https://comprenozet.com.br/_next/static/media/logozet.7dc23206.png?w=64&q=75" alt="Logo Zet" class="cover-logo">
+            <div class="cover-badge">Guia Oficial</div>
+            <h1 class="cover-title">Manual do <span>Totem</span></h1>
+            <p class="cover-subtitle">Guia de verificação e solução de problemas para o seu totem Zet. Consulte antes de entrar em contato com o suporte.</p>
+            <div class="cover-info">
+                <div class="cover-info-item">
+                    <div class="label">Suporte WhatsApp</div>
+                    <div class="value">(41) 99290-4764</div>
+                </div>
+                <div class="cover-info-item">
+                    <div class="label">Site</div>
+                    <div class="value">comprenozet.com.br</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== VISÃO GERAL ============================== -->
+    <div class="page page-padded">
+        <div class="section-header">
+            <div class="section-number" style="background: var(--yellow); color: var(--purple-dark);">&#9432;</div>
+            <h2 class="section-title">Conheça o Seu Totem</h2>
+        </div>
+        <div class="section-content">
+            <p>O totem Zet é composto por dois equipamentos principais que trabalham juntos. Antes de verificar qualquer problema, é importante entender como o sistema funciona:</p>
+
+            <div class="totem-overview">
+                <div class="totem-component">
+                    <div class="comp-icon">&#128187;</div>
+                    <h4>Computador (CPU + Monitor)</h4>
+                    <p>Conectado à internet via <strong>cabo de rede</strong>. É onde o sistema Zet funciona.</p>
+                </div>
+                <div class="totem-component">
+                    <div class="comp-icon">&#128179;</div>
+                    <h4>Máquina PagBank</h4>
+                    <p>Conectada à internet via <strong>Wi-Fi</strong>. Responsável pelos pagamentos.</p>
+                </div>
+                <div class="totem-component">
+                    <div class="comp-icon">&#128424;</div>
+                    <h4>Impressora</h4>
+                    <p>Conectada ao computador. Responsável por imprimir os comprovantes.</p>
+                </div>
+                <div class="totem-component">
+                    <div class="comp-icon">&#128268;</div>
+                    <h4>Régua de Energia + Roteador</h4>
+                    <p>Alimentam e conectam todos os equipamentos do totem.</p>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <span class="alert-icon">&#128161;</span>
+                <div><strong>Dica importante:</strong> Muitos problemas do totem podem ser resolvidos com verificações simples. Siga este manual passo a passo antes de acionar o suporte.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== ÍNDICE ============================== -->
+    <div class="page page-padded">
+        <div class="toc-header">
+            <h2>Índice</h2>
+            <div class="line"></div>
+        </div>
+        <div class="toc-list">
+            <div class="toc-category">&#128268; Energia e Conexões</div>
+            <a href="#secao-3" class="toc-item">
+                <span class="toc-number">3</span>
+                <span class="toc-text">Verificar energia elétrica e cabo de internet</span>
+            </a>
+            <a href="#secao-5" class="toc-item">
+                <span class="toc-number">5</span>
+                <span class="toc-text">Verificar roteador, régua de energia e botão do monitor</span>
+            </a>
+            <a href="#secao-9" class="toc-item">
+                <span class="toc-number">9</span>
+                <span class="toc-text">Equipamentos ligados na régua de energia</span>
+            </a>
+            <a href="#secao-10" class="toc-item">
+                <span class="toc-number">10</span>
+                <span class="toc-text">Cabo de energia da máquina de pagamento</span>
+            </a>
+
+            <div class="toc-category">&#128246; Internet e Wi-Fi</div>
+            <a href="#secao-2" class="toc-item">
+                <span class="toc-number">2</span>
+                <span class="toc-text">Máquina conectada no Wi-Fi</span>
+            </a>
+            <a href="#secao-12" class="toc-item">
+                <span class="toc-number">12</span>
+                <span class="toc-text">Checar internet do totem</span>
+            </a>
+
+            <div class="toc-category">&#128187; Sistema e Aplicativo</div>
+            <a href="#secao-1" class="toc-item">
+                <span class="toc-number">1</span>
+                <span class="toc-text">Atualização do aplicativo Zet</span>
+            </a>
+            <a href="#secao-4" class="toc-item">
+                <span class="toc-number">4</span>
+                <span class="toc-text">Como acessar o menu do Android</span>
+            </a>
+            <a href="#secao-11" class="toc-item">
+                <span class="toc-number">11</span>
+                <span class="toc-text">Sistema fechou ou está mal aberto</span>
+            </a>
+
+            <div class="toc-category">&#128295; Hardware e Impressora</div>
+            <a href="#secao-6" class="toc-item">
+                <span class="toc-number">6</span>
+                <span class="toc-text">Como trocar o papel da impressora</span>
+            </a>
+            <a href="#secao-7" class="toc-item">
+                <span class="toc-number">7</span>
+                <span class="toc-text">Verificar cabos e botões do monitor</span>
+            </a>
+            <a href="#secao-8" class="toc-item">
+                <span class="toc-number">8</span>
+                <span class="toc-text">Cabos e conexões da impressora</span>
+            </a>
+
+            <div class="toc-category">&#128222; Suporte</div>
+            <a href="#secao-13" class="toc-item">
+                <span class="toc-number">13</span>
+                <span class="toc-text">Identificar o número do totem para pedir suporte</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 1 ============================== -->
+    <div class="page page-padded" id="secao-1">
+        <div class="section-header">
+            <div class="section-number">1</div>
+            <h2 class="section-title">Atualização do Aplicativo Zet</h2>
+        </div>
+        <div class="section-content">
+            <p>É muito importante manter o aplicativo do Zet sempre atualizado no totem. As atualizações trazem melhorias, correções de problemas e novos recursos que garantem o bom funcionamento do sistema.</p>
+
+            <div class="alert alert-warning">
+                <span class="alert-icon">&#9888;&#65039;</span>
+                <div><strong>Atenção:</strong> Um aplicativo desatualizado pode causar lentidão, erros na hora do pagamento e problemas de comunicação com a máquina do PagBank.</div>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-content">
+                        Acesse o menu do Android no totem (veja a <a href="#secao-4">Seção 4</a> para saber como).
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        Procure o aplicativo do <strong>Zet</strong> e verifique se existe uma atualização disponível.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        Se houver atualização, clique para atualizar e aguarde o processo terminar completamente.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        Após a atualização, abra o aplicativo novamente e verifique se está funcionando normalmente.
+                    </div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-video">Vídeo</span>
+                    Como atualizar o aplicativo Zet
+                </div>
+                <video controls preload="metadata">
+                    <source src="Imagens/Atualização do Aplicativo do ZET.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeo.
+                </video>
+                <p class="print-video-note">&#127909; Consulte o vídeo "Atualização do Aplicativo do ZET.mp4" na pasta Imagens.</p>
+            </div>
+
+            <div class="quick-tip">
+                <strong>Dica rápida</strong>
+                Verifique se há atualizações pelo menos uma vez por semana para evitar problemas.
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 2 ============================== -->
+    <div class="page page-padded" id="secao-2">
+        <div class="section-header">
+            <div class="section-number">2</div>
+            <h2 class="section-title">Máquina Conectada no Wi-Fi</h2>
+        </div>
+        <div class="section-content">
+            <p>A máquina de pagamento do PagBank precisa estar sempre conectada a uma rede Wi-Fi que tenha acesso à internet. Sem essa conexão, os pagamentos por cartão não vão funcionar.</p>
+
+            <div class="alert alert-danger">
+                <span class="alert-icon">&#128680;</span>
+                <div><strong>Problema comum:</strong> Se a máquina não processa pagamentos, a primeira coisa a verificar é se ela está conectada ao Wi-Fi e se o Wi-Fi tem internet funcionando.</div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>O que verificar:</h4>
+                <ul class="checklist">
+                    <li>A máquina mostra o símbolo de Wi-Fi na tela?</li>
+                    <li>O nome da rede Wi-Fi que aparece é o correto?</li>
+                    <li>O roteador de Wi-Fi está ligado e funcionando?</li>
+                    <li>Outros aparelhos conseguem se conectar nesse mesmo Wi-Fi?</li>
+                </ul>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-video">Vídeo</span>
+                    Como verificar a conexão Wi-Fi da máquina
+                </div>
+                <video controls preload="metadata">
+                    <source src="Imagens/2_Maquina_conectada_no_wifi.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeo.
+                </video>
+                <p class="print-video-note">&#127909; Consulte o vídeo "2_Maquina_conectada_no_wifi.mp4" na pasta Imagens.</p>
+            </div>
+
+            <div class="alert alert-info">
+                <span class="alert-icon">&#128161;</span>
+                <div><strong>Lembre-se:</strong> O computador do totem usa cabo de internet e a máquina do PagBank usa Wi-Fi. São conexões diferentes!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 3 ============================== -->
+    <div class="page page-padded" id="secao-3">
+        <div class="section-header">
+            <div class="section-number">3</div>
+            <h2 class="section-title">Energia Elétrica e Cabo de Internet</h2>
+        </div>
+        <div class="section-content">
+            <p>Para o totem funcionar corretamente, ele precisa de duas coisas básicas: estar na tomada com energia elétrica e o cabo de internet estar conectado ao computador.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Verifique se a tomada está funcionando</strong> — tente ligar outro aparelho na mesma tomada para ter certeza de que há energia.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Verifique o cabo de energia do totem</strong> — ele deve estar bem encaixado tanto na tomada quanto no equipamento.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Verifique o cabo de internet (cabo de rede)</strong> — é um cabo que parece um fio de telefone, porém maior. Ele deve estar bem conectado na parte de trás do computador e no roteador.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Observe as luzes do cabo de internet</strong> — ao conectar, normalmente uma luzinha pisca na entrada do cabo, isso indica que a conexão está ativa.
+                    </div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-img">Imagem</span>
+                    Cabo de rede e energia elétrica conectados
+                </div>
+                <img src="Imagens/3_rede_energia_eletrica_e_cabo_de_rede_conectado.jpg" alt="Cabo de rede e energia conectados">
+            </div>
+
+            <div class="quick-tip">
+                <strong>Dica rápida</strong>
+                Se o cabo de internet estiver solto ou desconectado, o totem não vai conseguir se comunicar com o sistema e os pedidos não vão funcionar.
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 4 ============================== -->
+    <div class="page page-padded" id="secao-4">
+        <div class="section-header">
+            <div class="section-number">4</div>
+            <h2 class="section-title">Como Acessar o Menu do Android</h2>
+        </div>
+        <div class="section-content">
+            <p>Em algumas situações, pode ser necessário acessar o menu do sistema Android do totem. Isso é útil para verificar a conexão com a internet, atualizar o aplicativo do Zet, ou resolver pequenos problemas.</p>
+
+            <div class="alert alert-warning">
+                <span class="alert-icon">&#9888;&#65039;</span>
+                <div><strong>Cuidado:</strong> Não mexa em configurações que você não conhece. Se não tiver certeza do que fazer, entre em contato com o suporte antes de alterar qualquer coisa.</div>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-video">Vídeo</span>
+                    Como acessar o menu do Android no totem
+                </div>
+                <video controls preload="metadata">
+                    <source src="Imagens/4_Acessar_menu.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeo.
+                </video>
+                <p class="print-video-note">&#127909; Consulte o vídeo "4_Acessar_menu.mp4" na pasta Imagens.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>Quando acessar o menu do Android?</h4>
+                <ul class="checklist">
+                    <li>Para verificar se o totem está conectado à internet</li>
+                    <li>Para atualizar o aplicativo do Zet</li>
+                    <li>Para verificar o espaço de armazenamento</li>
+                    <li>Para reiniciar o aplicativo em caso de travamento</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 5 ============================== -->
+    <div class="page page-padded" id="secao-5">
+        <div class="section-header">
+            <div class="section-number">5</div>
+            <h2 class="section-title">Roteador, Régua de Energia e Botão do Monitor</h2>
+        </div>
+        <div class="section-content">
+            <p>Antes de pensar que o totem tem um problema grave, verifique os itens mais simples. Muitas vezes o problema está no básico: algo está desligado ou desconectado.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Roteador:</strong> Veja se o roteador está ligado e com as luzes acesas. Se as luzes estiverem apagadas, ele pode ter sido desligado sem querer ou a tomada pode estar sem energia.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Régua de energia:</strong> Verifique se a régua de energia (filtro de linha / extensão) está ligada. Geralmente ela tem um botão com uma luz que indica se está ligada ou desligada.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Monitor:</strong> Verifique se o botão de liga/desliga do monitor está ativado. Normalmente fica na parte de baixo ou lateral do monitor. Uma luz deve acender quando o monitor está ligado.
+                    </div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-video">Vídeo</span>
+                    Verificação do roteador, régua e monitor
+                </div>
+                <video controls preload="metadata">
+                    <source src="Imagens/5_verificar se roteador esta ligado e com internet, regua de energia ligado e botao liga desliga do monitor.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeo.
+                </video>
+                <p class="print-video-note">&#127909; Consulte o vídeo correspondente na pasta Imagens.</p>
+            </div>
+
+            <div class="quick-tip">
+                <strong>Dica rápida</strong>
+                Se tudo parece desligado, comece pela régua de energia. Se ela estiver desligada, nenhum equipamento vai funcionar.
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 6 ============================== -->
+    <div class="page page-padded" id="secao-6">
+        <div class="section-header">
+            <div class="section-number">6</div>
+            <h2 class="section-title">Como Trocar o Papel da Impressora</h2>
+        </div>
+        <div class="section-content">
+            <p>Quando o papel da impressora acaba ou a impressão começa a sair fraca/cortada, é hora de trocar a bobina de papel. É um processo simples que você mesmo pode fazer.</p>
+
+            <div class="alert alert-info">
+                <span class="alert-icon">&#128161;</span>
+                <div><strong>Tipo de papel:</strong> Use sempre papel térmico compatível com a impressora do totem. Se não souber qual é o papel correto, entre em contato com o suporte.</div>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-content">
+                        Abra a tampa da impressora (geralmente é só puxar ou apertar uma trava).
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        Retire o rolo de papel antigo (se houver resto).
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        Coloque o novo rolo de papel na posição correta (a ponta do papel deve sair por baixo do rolo).
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        Feche a tampa da impressora e deixe um pedaço pequeno de papel para fora.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        Faça um teste de impressão para verificar se está tudo certo.
+                    </div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-video">Vídeo</span>
+                    Como trocar o papel - Parte 1
+                </div>
+                <video controls preload="metadata">
+                    <source src="Imagens/6_como_trocar_o_papel_da_impressora.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeo.
+                </video>
+                <p class="print-video-note">&#127909; Consulte o vídeo "6_como_trocar_o_papel_da_impressora.mp4" na pasta Imagens.</p>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-video">Vídeo</span>
+                    Como trocar o papel - Parte 2
+                </div>
+                <video controls preload="metadata">
+                    <source src="Imagens/6_2_como trocar o papel da impressora.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeo.
+                </video>
+                <p class="print-video-note">&#127909; Consulte o vídeo "6_2_como trocar o papel da impressora.mp4" na pasta Imagens.</p>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-video">Vídeo</span>
+                    Como trocar o papel - Parte 3
+                </div>
+                <video controls preload="metadata">
+                    <source src="Imagens/6_3_como_trocar_o_papel_da_impressora.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeo.
+                </video>
+                <p class="print-video-note">&#127909; Consulte o vídeo "6_3_como_trocar_o_papel_da_impressora.mp4" na pasta Imagens.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 7 ============================== -->
+    <div class="page page-padded" id="secao-7">
+        <div class="section-header">
+            <div class="section-number">7</div>
+            <h2 class="section-title">Cabos e Botões do Monitor</h2>
+        </div>
+        <div class="section-content">
+            <p>Se o monitor do totem está com a tela preta, sem imagem ou com a imagem piscando, o problema pode ser nos cabos ou nos botões do monitor.</p>
+
+            <div class="highlight-box">
+                <h4>Verifique os seguintes pontos:</h4>
+                <ul class="checklist">
+                    <li>O cabo de energia do monitor está conectado e a tomada está funcionando?</li>
+                    <li>O cabo de vídeo (HDMI ou VGA) está bem encaixado atrás do monitor e no computador?</li>
+                    <li>O botão de liga/desliga do monitor está acionado (geralmente tem uma luz indicando)?</li>
+                    <li>Os botões de ajuste do monitor não foram pressionados sem querer (brilho, contraste)?</li>
+                </ul>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-img">Imagem</span>
+                    Cabos e botões do monitor
+                </div>
+                <img src="Imagens/7_cabos e botoes do monitor.jpg" alt="Cabos e botões do monitor">
+            </div>
+
+            <div class="alert alert-info">
+                <span class="alert-icon">&#128161;</span>
+                <div><strong>Dica:</strong> Se o monitor liga mas não aparece imagem, tente desconectar e reconectar o cabo de vídeo. Às vezes ele pode estar mal encaixado.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 8 ============================== -->
+    <div class="page page-padded" id="secao-8">
+        <div class="section-header">
+            <div class="section-number">8</div>
+            <h2 class="section-title">Cabos e Conexões da Impressora</h2>
+        </div>
+        <div class="section-content">
+            <p>Se a impressora não está imprimindo, além de verificar o papel, é importante checar se os cabos estão corretamente conectados.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Cabo de energia:</strong> Verifique se o cabo de energia da impressora está bem conectado na tomada e na impressora.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Cabo USB ou de dados:</strong> Verifique se o cabo que liga a impressora ao computador está bem encaixado nas duas pontas.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Luz indicadora:</strong> Verifique se a impressora tem alguma luz acesa. Se estiver tudo apagado, ela pode estar sem energia.
+                    </div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-img">Imagem</span>
+                    Cabos e conexões da impressora
+                </div>
+                <img src="Imagens/8_cabos e conexoes da impressora.jpg" alt="Cabos e conexões da impressora">
+            </div>
+
+            <div class="quick-tip">
+                <strong>Dica rápida</strong>
+                Se a impressora parou de funcionar do nada, tente desconectar os cabos, esperar 10 segundos e conectar novamente. Isso pode resolver o problema.
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 9 ============================== -->
+    <div class="page page-padded" id="secao-9">
+        <div class="section-header">
+            <div class="section-number">9</div>
+            <h2 class="section-title">Equipamentos Ligados na Régua de Energia</h2>
+        </div>
+        <div class="section-content">
+            <p>Todos os equipamentos do totem são alimentados por uma régua de energia (também conhecida como filtro de linha ou extensão). Verifique se todos os plugues estão bem conectados.</p>
+
+            <div class="highlight-box">
+                <h4>Equipamentos que devem estar na régua:</h4>
+                <ul class="checklist">
+                    <li>Roteador de internet</li>
+                    <li>CPU (computador)</li>
+                    <li>Monitor</li>
+                    <li>Maquininha do PagBank (carregador)</li>
+                    <li>Impressora</li>
+                </ul>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-img">Imagem</span>
+                    Equipamentos conectados na régua de energia
+                </div>
+                <img src="Imagens/9_Conexao_nas_reguas.jpg" alt="Conexões nas réguas de energia">
+            </div>
+
+            <div class="alert alert-warning">
+                <span class="alert-icon">&#9888;&#65039;</span>
+                <div><strong>Atenção:</strong> Se a régua de energia desligar, todos os equipamentos do totem vão parar de funcionar ao mesmo tempo. Sempre verifique se o botão da régua está ligado e se ela está conectada na tomada.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 10 ============================== -->
+    <div class="page page-padded" id="secao-10">
+        <div class="section-header">
+            <div class="section-number">10</div>
+            <h2 class="section-title">Cabo de Energia da Máquina de Pagamento</h2>
+        </div>
+        <div class="section-content">
+            <p>A máquina de pagamento do PagBank precisa estar sempre carregada e conectada ao cabo de energia para funcionar sem interrupções durante o dia.</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Verifique o cabo de energia:</strong> O cabo deve estar bem encaixado na máquina e na tomada (ou régua de energia).
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Observe a tela:</strong> Quando conectada, a máquina deve mostrar o ícone de bateria carregando na tela.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Teste o cabo:</strong> Se a máquina não carrega, tente usar outro cabo ou outra tomada para descartar problemas no cabo.
+                    </div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-img">Imagem</span>
+                    Cabo de energia conectado na máquina PagBank
+                </div>
+                <img src="Imagens/10_cabo_de_energia_conectado_na_maquina_do_pagBank.jpg" alt="Cabo de energia da máquina PagBank">
+            </div>
+
+            <div class="alert alert-danger">
+                <span class="alert-icon">&#128680;</span>
+                <div><strong>Importante:</strong> Se a máquina ficar sem bateria, os clientes não conseguirão pagar com cartão. Mantenha-a sempre conectada ao carregador.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 11 ============================== -->
+    <div class="page page-padded" id="secao-11">
+        <div class="section-header">
+            <div class="section-number">11</div>
+            <h2 class="section-title">Sistema Fechou ou Está Mal Aberto</h2>
+        </div>
+        <div class="section-content">
+            <p>Às vezes o sistema do Zet pode fechar sozinho, travar ou ficar com a tela mal posicionada. Isso pode acontecer por vários motivos, como falta de memória ou uma atualização pendente. Veja como resolver:</p>
+
+            <div class="alert alert-info">
+                <span class="alert-icon">&#128161;</span>
+                <div><strong>Antes de tudo:</strong> Não se preocupe. Fechar e abrir o sistema novamente é um procedimento seguro e não vai apagar nenhuma informação.</div>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Se o sistema travou:</strong> Feche o aplicativo e abra novamente. Assista ao vídeo abaixo para ver como fazer.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Se a tela está mal posicionada:</strong> Feche e abra o aplicativo. Ele deve voltar ao tamanho correto.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Se o problema persistir:</strong> Reinicie o computador do totem desligando e ligando novamente, e depois abra o aplicativo.
+                    </div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-video">Vídeo</span>
+                    Como fechar e reabrir o sistema no totem
+                </div>
+                <video controls preload="metadata">
+                    <source src="Imagens/11_Abrir fechar sistema no totem.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeo.
+                </video>
+                <p class="print-video-note">&#127909; Consulte o vídeo "11_Abrir fechar sistema no totem.mp4" na pasta Imagens.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 12 ============================== -->
+    <div class="page page-padded" id="secao-12">
+        <div class="section-header">
+            <div class="section-number">12</div>
+            <h2 class="section-title">Checar Internet do Totem</h2>
+        </div>
+        <div class="section-content">
+            <p>O totem precisa de internet funcionando para operar. Se o sistema estiver lento, não carregar os produtos ou der erro nos pagamentos, o problema pode ser na conexão com a internet.</p>
+
+            <div class="highlight-box">
+                <h4>Sinais de problema na internet:</h4>
+                <ul class="checklist">
+                    <li>O sistema demora muito para carregar</li>
+                    <li>Os produtos não aparecem na tela</li>
+                    <li>Dá erro na hora de finalizar o pagamento</li>
+                    <li>A tela fica mostrando "carregando" sem parar</li>
+                </ul>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Verifique o cabo de internet:</strong> Está bem conectado no computador e no roteador?
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Verifique o roteador:</strong> Está ligado? As luzes estão piscando normalmente?
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <strong>Teste a internet:</strong> Assista ao vídeo abaixo para aprender como testar a conexão diretamente no totem.
+                    </div>
+                </div>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-video">Vídeo</span>
+                    Como verificar a internet do totem
+                </div>
+                <video controls preload="metadata">
+                    <source src="Imagens/12_Checar_internet_do_totem.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeo.
+                </video>
+                <p class="print-video-note">&#127909; Consulte o vídeo "12_Checar_internet_do_totem.mp4" na pasta Imagens.</p>
+            </div>
+
+            <div class="quick-tip">
+                <strong>Dica rápida</strong>
+                Se a internet caiu, tente desligar o roteador da tomada, esperar 30 segundos e ligar novamente. Na maioria das vezes isso resolve o problema.
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== SEÇÃO 13 ============================== -->
+    <div class="page page-padded" id="secao-13">
+        <div class="section-header">
+            <div class="section-number">13</div>
+            <h2 class="section-title">Número do Totem para Pedir Suporte</h2>
+        </div>
+        <div class="section-content">
+            <p>Quando você entrar em contato com o suporte do Zet, vamos precisar saber qual é o número que identifica o seu totem. Cada totem tem um número único e é muito importante informar esse número para que possamos ajudar de forma mais rápida.</p>
+
+            <div class="alert alert-warning">
+                <span class="alert-icon">&#9888;&#65039;</span>
+                <div><strong>Antes de ligar para o suporte:</strong> Tenha em mãos o número do totem. Isso agiliza muito o atendimento e nos ajuda a identificar qual equipamento precisa de ajuda.</div>
+            </div>
+
+            <div class="media-container">
+                <div class="media-label">
+                    <span class="badge-video">Vídeo</span>
+                    Como encontrar o número do totem
+                </div>
+                <video controls preload="metadata">
+                    <source src="Imagens/13) verificar_numero_do_totem_para_pedir_suporte.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeo.
+                </video>
+                <p class="print-video-note">&#127909; Consulte o vídeo "13_verificar_numero_do_totem_para_pedir_suporte.mp4" na pasta Imagens.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>Checklist antes de ligar para o suporte:</h4>
+                <ul class="checklist">
+                    <li>Já tentei verificar energia, cabos e internet</li>
+                    <li>Já tentei fechar e reabrir o sistema</li>
+                    <li>Anotei o número do totem</li>
+                    <li>Consigo descrever o problema que está acontecendo</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== CONTATO ============================== -->
+    <div class="page">
+        <div class="contact-section">
+            <h2>Precisa de Ajuda?</h2>
+            <p class="subtitle">Se após seguir este manual o problema continuar, entre em contato com o nosso suporte.</p>
+
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="icon">&#128242;</div>
+                    <div class="label">WhatsApp</div>
+                    <div class="value"><a href="https://wa.me/5541992904764">(41) 99290-4764</a></div>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">&#127760;</div>
+                    <div class="label">Site</div>
+                    <div class="value"><a href="https://comprenozet.com.br/">comprenozet.com.br</a></div>
+                </div>
+            </div>
+
+            <div class="alert alert-success" style="max-width: 600px; margin: 0 auto; text-align: left; color: #292524;">
+                <span class="alert-icon">&#9989;</span>
+                <div><strong>Lembre-se:</strong> Ao entrar em contato, informe o <strong>número do totem</strong> (veja a <a href="#secao-13" style="color: var(--purple-dark);">Seção 13</a>) e descreva o problema que está acontecendo. Quanto mais detalhes, mais rápido conseguimos ajudar!</div>
+            </div>
+
+            <div class="alert alert-info" style="max-width: 600px; margin: 16px auto 0; text-align: left; color: #292524;">
+                <span class="alert-icon">&#128221;</span>
+                <div><strong>Chamados não urgentes:</strong> Quando o problema não for urgente, você pode abrir um chamado pelo menu <strong>Chamado</strong> dentro do módulo administrador do Zet, acessando: <a href="https://app.comprenozet.com.br/support" style="color: var(--purple-dark); font-weight: 600;">app.comprenozet.com.br/support</a></div>
+            </div>
+
+            <p class="footer-note">Manual do Totem Zet &mdash; comprenozet.com.br</p>
+        </div>
+    </div>
+
+</body>
+</html>
